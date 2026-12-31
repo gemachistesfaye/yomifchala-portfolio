@@ -892,6 +892,21 @@ function App() {
   }, [langMenuOpen])
 
   useEffect(() => {
+    if (!menuOpen) return undefined
+    const previousOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') setMenuOpen(false)
+    }
+    window.addEventListener('keydown', handleKeyDown)
+    return () => {
+      document.body.style.overflow = previousOverflow
+      window.removeEventListener('keydown', handleKeyDown)
+    }
+  }, [menuOpen])
+
+  useEffect(() => {
     if (!chatOpen) return undefined
     chatEndRef.current?.scrollIntoView({ behavior: 'smooth' })
     const handleKeyDown = (event) => {
@@ -1110,13 +1125,12 @@ function App() {
             Yomif<span>.</span>
           </a>
 
-          <nav id="main-nav" className={menuOpen ? 'nav-links open' : 'nav-links'}>
+          <nav className="nav-links" aria-label="Main navigation">
             {navItems.map(([id, label]) => (
               <a
                 key={id}
                 href={`#${id}`}
                 className={activeSection === id ? 'active' : ''}
-                onClick={() => setMenuOpen(false)}
               >
                 {label}
               </a>
@@ -1184,16 +1198,54 @@ function App() {
             <button
               type="button"
               className="menu-toggle"
-              onClick={() => setMenuOpen(!menuOpen)}
+              onClick={() => setMenuOpen((open) => !open)}
               aria-label={t.toggleNav}
               aria-expanded={menuOpen}
-              aria-controls="main-nav"
+              aria-controls="mobile-drawer"
             >
               {menuOpen ? <CloseIcon /> : <MenuIcon />}
             </button>
           </div>
         </header>
       </div>
+
+      <div
+        className={menuOpen ? 'nav-backdrop open' : 'nav-backdrop'}
+        onClick={() => setMenuOpen(false)}
+        aria-hidden="true"
+      />
+      <aside
+        id="mobile-drawer"
+        className={menuOpen ? 'mobile-drawer open' : 'mobile-drawer'}
+        aria-hidden={!menuOpen}
+      >
+        <div className="mobile-drawer-header">
+          <a className="logo" href="#home" onClick={() => setMenuOpen(false)}>
+            Yomif<span>.</span>
+          </a>
+          <button
+            type="button"
+            className="mobile-drawer-close"
+            onClick={() => setMenuOpen(false)}
+            aria-label={t.closeModal}
+          >
+            <CloseIcon />
+          </button>
+        </div>
+
+        <nav className="mobile-drawer-links" aria-label="Mobile navigation">
+          {navItems.map(([id, label]) => (
+            <a
+              key={id}
+              href={`#${id}`}
+              className={activeSection === id ? 'active' : ''}
+              onClick={() => setMenuOpen(false)}
+            >
+              {label}
+            </a>
+          ))}
+        </nav>
+      </aside>
 
       <main id="main-content">
         <div className="hero-backdrop">
