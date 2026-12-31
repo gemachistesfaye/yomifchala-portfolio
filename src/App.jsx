@@ -1637,7 +1637,7 @@ function App() {
                 <span>{t.location}</span>
               </div>
             </div>
-            <p className="note">Oromummaan Dhiiga!</p>
+            <p className="note note-pride">Oromummaan Dhiiga!</p>
           </div>
         </section>
       </main>

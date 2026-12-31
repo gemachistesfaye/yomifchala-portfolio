@@ -1881,6 +1881,17 @@ select:focus-visible {
   letter-spacing: 0.02em;
 }
 
+.note-pride {
+  color: #ef6a6a;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+[data-theme='light'] .note-pride {
+  color: #b91c1c;
+}
+
 /* Footer */
 .footer {
   max-width: 1120px;
