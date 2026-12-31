@@ -2081,6 +2081,8 @@ select:focus-visible {
 .chat-body {
   flex: 1;
   overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
   padding: 16px;
   display: flex;
   flex-direction: column;
@@ -2286,7 +2288,26 @@ select:focus-visible {
   }
 
   .hero-visual {
-    width: min(92%, 360px);
+    order: -1;
+    width: min(80%, 310px);
+  }
+
+  .hero-content {
+    text-align: center;
+  }
+
+  .hero-description {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .hero-buttons {
+    justify-content: center;
+  }
+
+  .availability {
+    margin-left: auto;
+    margin-right: auto;
   }
 
   .tag-one {
@@ -2395,12 +2416,14 @@ select:focus-visible {
   }
 
   .hero-buttons {
-    margin-top: 20px;
-    gap: 10px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-top: 18px;
+    gap: 8px;
   }
 
   .hero-visual {
-    width: min(76%, 255px);
+    width: min(74%, 245px);
     padding: 14px;
     border-radius: 26px;
   }
@@ -2434,7 +2457,14 @@ select:focus-visible {
     transform: none;
   }
 
-  .hero-buttons .button,
+  .hero-buttons .button {
+    width: 100%;
+    padding: 10px 10px;
+    font-size: 13px;
+    line-height: 1.25;
+    text-align: center;
+  }
+
   .contact-actions .button {
     width: 100%;
     padding: 12px 18px;

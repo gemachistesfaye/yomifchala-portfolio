@@ -905,6 +905,17 @@ function App() {
   }, [chatOpen, chatMessages, chatLoading])
 
   useEffect(() => {
+    if (!chatOpen) return undefined
+    if (!window.matchMedia('(max-width: 900px)').matches) return undefined
+
+    const previousOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    return () => {
+      document.body.style.overflow = previousOverflow
+    }
+  }, [chatOpen])
+
+  useEffect(() => {
     if (!activeCert) return undefined
 
     const previousOverflow = document.body.style.overflow
