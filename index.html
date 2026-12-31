@@ -1,10 +1,45 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>myportifolio</title>
+    <title>Yomif Chala — Information Systems Student &amp; Full-Stack Developer</title>
+    <meta
+      name="description"
+      content="Portfolio of Yomif Chala, an Information Systems student at Haramaya University building modern websites, databases, networking labs, and graphic designs."
+    />
+    <meta name="theme-color" content="#0a0a0c" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Yomif Chala — Full-Stack Developer Portfolio" />
+    <meta
+      property="og:description"
+      content="Explore Yomif Chala's projects, skills, certificates, services, and education in Information Systems, web development, networking, and design."
+    />
+    <meta property="og:image" content="/yom.png" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Yomif Chala — Full-Stack Developer Portfolio" />
+    <meta
+      name="twitter:description"
+      content="Information Systems student building practical web and digital solutions."
+    />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Ethiopic:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      try {
+        var savedTheme = localStorage.getItem('yc-theme');
+        if (savedTheme === 'light' || savedTheme === 'dark') {
+          document.documentElement.setAttribute('data-theme', savedTheme);
+        }
+      } catch (e) {}
+    </script>
   </head>
   <body>
     <div id="root"></div>
