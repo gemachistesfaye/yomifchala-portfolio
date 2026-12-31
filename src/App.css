@@ -2318,6 +2318,10 @@ select:focus-visible {
     left: -2%;
   }
 
+  .tag-three {
+    display: none;
+  }
+
   .about-bento,
   .services-grid,
   .skill-groups,
@@ -2438,23 +2442,17 @@ select:focus-visible {
   }
 
   .tag-one {
-    top: 4%;
-    right: 0;
+    top: 2%;
+    right: -6px;
   }
 
   .tag-two {
-    bottom: 14%;
-    left: 0;
+    bottom: 10%;
+    left: -6px;
   }
 
   .tag-three {
-    bottom: -12px;
-    left: 0;
-    right: 0;
-    width: fit-content;
-    margin: 0 auto;
-    animation: none;
-    transform: none;
+    display: none;
   }
 
   .hero-buttons .button {
