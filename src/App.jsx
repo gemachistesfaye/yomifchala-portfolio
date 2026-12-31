@@ -615,7 +615,7 @@ const translations = {
     copyEmail: 'ኢሜይል ቅዳ',
     emailCopied: 'ተቀድቷል!',
     copyFailed: 'በራስ-ሰር መቅዳት አልተቻለም — yomchala1@gmail.com ይጠቀሙ',
-    location: 'ፊንፊኔ (አዲስ አበባ)፣ ኢትዮጵያ',
+    location: 'ፊንፊኔ፣ ኦሮሚያ፣ ኢትዮጵያ',
     backToTop: 'ወደ ላይ ተመለስ',
     footer: 'ሁልጊዜ እየተማርኩ እና እየተሻሻልኩ ነው።',
     chatOpen: 'AI ጠይቅ',
@@ -798,7 +798,7 @@ const getLocalChatReply = (query, lang) => {
       return 'Yomif Yuunivarsiitii Haramaayaatti barataa Information Systems waggaa afraffaa yoo ta\'u, Finfinnee, Oromiyaa, Itoophiyaa irra jira.'
     }
     if (lang === 'am') {
-      return 'ዮሚፍ በሐረማያ ዩኒቨርሲቲ የInformation Systems አራተኛ ዓመት ተማሪ ሲሆን የሚኖረው ፊንፊኔ (አዲስ አበባ)፣ ኢትዮጵያ ነው።'
+      return 'ዮሚፍ በሐረማያ ዩኒቨርሲቲ የInformation Systems አራተኛ ዓመት ተማሪ ሲሆን የሚኖረው ፊንፊኔ፣ ኦሮሚያ፣ ኢትዮጵያ ነው።'
     }
     return 'Yomif is a fourth-year Information Systems student at Haramaya University, based in Finfinnee, Oromia, Ethiopia.'
   }
