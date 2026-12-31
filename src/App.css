@@ -47,6 +47,11 @@
   --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.55);
   --profile-shadow: 0 20px 48px rgba(0, 0, 0, 0.42);
   --modal-backdrop: rgba(0, 0, 0, 0.84);
+  --blood-bg: rgba(220, 38, 38, 0.14);
+  --blood-border: rgba(239, 68, 68, 0.45);
+  --blood-text: #f87171;
+  --blood-dot: #ef4444;
+  --blood-glow: rgba(220, 38, 38, 0.22);
 }
 
 [data-theme='light'] {
@@ -91,6 +96,11 @@
   --shadow-lg: 0 8px 20px rgba(15, 23, 42, 0.06), 0 24px 54px rgba(15, 23, 42, 0.1);
   --profile-shadow: 0 14px 34px rgba(15, 23, 42, 0.16);
   --modal-backdrop: rgba(15, 23, 42, 0.62);
+  --blood-bg: #fef2f2;
+  --blood-border: #fca5a5;
+  --blood-text: #b91c1c;
+  --blood-dot: #dc2626;
+  --blood-glow: rgba(185, 28, 28, 0.16);
 }
 
 /* Amharic Script Typography Breathing Room */
@@ -1873,6 +1883,32 @@ select:focus-visible {
   color: var(--accent);
 }
 
+.oromummaa-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin: 26px 0 0;
+  padding: 9px 18px;
+  border-radius: 999px;
+  border: 1px solid var(--blood-border);
+  background: var(--blood-bg);
+  color: var(--blood-text);
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  box-shadow: 0 6px 22px var(--blood-glow);
+}
+
+.oromummaa-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--blood-dot);
+  box-shadow: 0 0 0 4px var(--blood-glow);
+  flex-shrink: 0;
+}
+
 .note {
   margin: 24px 0 0;
   color: var(--subtle);
@@ -2720,6 +2756,12 @@ select:focus-visible {
   .contact-details {
     margin-top: 16px;
     gap: 10px;
+  }
+
+  .oromummaa-badge {
+    margin-top: 18px;
+    padding: 8px 16px;
+    font-size: 13.5px;
   }
 
   .note {

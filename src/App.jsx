@@ -1637,7 +1637,10 @@ function App() {
                 <span>{t.location}</span>
               </div>
             </div>
-            <p className="note">Oromummaan Dhiiga!</p>
+            <p className="oromummaa-badge">
+              <span className="oromummaa-dot" aria-hidden="true" />
+              Oromummaan Dhiiga!
+            </p>
           </div>
         </section>
       </main>
